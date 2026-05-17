@@ -1,0 +1,22 @@
+<nav
+  class="flex flex-wrap items-center gap-3"
+>
+
+  <!-- All -->
+  <button
+    (click)="onSelect('')"
+    class="rounded-2xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-blue-500 hover:bg-blue-50 hover:text-blue-600"
+  >
+    All
+  </button>
+
+  <!-- Categories -->
+  <button
+    *ngFor="let c of categories"
+    (click)="onSelect(c)"
+    class="rounded-2xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium capitalize text-slate-700 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-blue-500 hover:bg-blue-50 hover:text-blue-600"
+  >
+    {{ c }}
+  </button>
+
+</nav>

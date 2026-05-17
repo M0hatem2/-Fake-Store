@@ -1,0 +1,140 @@
+<section class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 text-slate-900">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div class="mb-6 flex items-center justify-between gap-4">
+            <a routerLink="/products"
+                class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:border-blue-500 hover:text-blue-600">
+                <span aria-hidden="true">←</span>
+                Back to products
+            </a>
+        </div>
+
+        <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white/85 shadow-sm backdrop-blur-xl">
+            <div class="grid lg:grid-cols-[1.1fr_0.9fr]">
+                <div class="p-6 sm:p-8 lg:p-10">
+                    <div class="mb-6">
+                        <span
+                            class="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-blue-700">
+                            New product
+                        </span>
+                        <h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+                            Create a product
+                        </h1>
+                        <p class="mt-2 max-w-2xl text-sm text-slate-500 sm:text-base">
+                            Add a product using the same clean UI language as the products page.
+                        </p>
+                    </div>
+
+                    <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-5">
+                        <div class="grid gap-5 sm:grid-cols-2">
+                            <label class="block">
+                                <span class="mb-2 block text-sm font-semibold text-slate-700">ID</span>
+                                <input type="number" formControlName="id"
+                                    class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+                            </label>
+
+                            <label class="block">
+                                <span class="mb-2 block text-sm font-semibold text-slate-700">Price</span>
+                                <input type="number" step="0.01" formControlName="price"
+                                    class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+                                <p *ngIf="price.touched && price.invalid" class="mt-2 text-xs text-rose-600">
+                                    Enter a valid product price.
+                                </p>
+                            </label>
+                        </div>
+
+                        <label class="block">
+                            <span class="mb-2 block text-sm font-semibold text-slate-700">Title</span>
+                            <input type="text" formControlName="title" placeholder="Product title"
+                                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+                            <p *ngIf="title.touched && title.invalid" class="mt-2 text-xs text-rose-600">
+                                Title is required and should be at least 3 characters.
+                            </p>
+                        </label>
+
+                        <label class="block">
+                            <span class="mb-2 block text-sm font-semibold text-slate-700">Category</span>
+                            <input type="text" formControlName="category" placeholder="Category"
+                                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+                            <p *ngIf="category.touched && category.invalid" class="mt-2 text-xs text-rose-600">
+                                Category is required.
+                            </p>
+                        </label>
+
+                        <label class="block">
+                            <span class="mb-2 block text-sm font-semibold text-slate-700">Image URL</span>
+                            <input type="url" formControlName="image" placeholder="https://..."
+                                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+                            <p *ngIf="image.touched && image.invalid" class="mt-2 text-xs text-rose-600">
+                                Provide a valid image URL.
+                            </p>
+                        </label>
+
+                        <label class="block">
+                            <span class="mb-2 block text-sm font-semibold text-slate-700">Description</span>
+                            <textarea rows="5" formControlName="description" placeholder="Product description"
+                                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"></textarea>
+                            <p *ngIf="description.touched && description.invalid" class="mt-2 text-xs text-rose-600">
+                                Description is required and should be at least 10 characters.
+                            </p>
+                        </label>
+
+                        <div *ngIf="submitError"
+                            class="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+                            {{ submitError }}
+                        </div>
+
+                        <div *ngIf="submitSuccess"
+                            class="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+                            {{ submitSuccess }}
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button type="submit" [disabled]="isSubmitting"
+                                class="inline-flex items-center justify-center rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60">
+                                {{ isSubmitting ? 'Creating...' : 'Create product' }}
+                            </button>
+
+                            <button type="button" (click)="reset()"
+                                class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-400 hover:text-slate-900">
+                                Reset
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <aside class="border-t border-slate-200 bg-slate-50 p-6 sm:p-8 lg:border-l lg:border-t-0 lg:p-10">
+                    <h2 class="text-lg font-semibold text-slate-900">Live preview</h2>
+                    <p class="mt-1 text-sm text-slate-500">Preview updates as you fill the form.</p>
+
+                    <div class="mt-6 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                        <div class="flex h-72 items-center justify-center bg-slate-50 p-6">
+                            <img [src]="form.controls.image.value || 'https://via.placeholder.com/420x420?text=Product+image'"
+                                [alt]="form.controls.title.value || 'Product preview'" loading="lazy" decoding="async"
+                                class="h-full w-full object-contain" />
+                        </div>
+
+                        <div class="space-y-4 p-5">
+                            <div class="flex flex-wrap items-center gap-3">
+                                <span
+                                    class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-blue-700">
+                                    {{ form.controls.category.value || 'Category' }}
+                                </span>
+                                <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                                    ${{ form.controls.price.value || 0 }}
+                                </span>
+                            </div>
+
+                            <h3 class="text-xl font-bold tracking-tight text-slate-900">
+                                {{ form.controls.title.value || 'Product title' }}
+                            </h3>
+
+                            <p class="text-sm leading-7 text-slate-600">
+                                {{ form.controls.description.value || 'Your product description will appear here.' }}
+                            </p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+</section>

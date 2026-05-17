@@ -1,0 +1,2 @@
+.categories { display:flex; gap:0.5rem; flex-wrap:wrap }
+.categories button { padding:0.375rem 0.75rem; border-radius:9999px; background:#eef2ff }
